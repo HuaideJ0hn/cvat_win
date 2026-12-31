@@ -20,6 +20,8 @@ CHANGELOG.md
 components/export/independent_png.py
 components/web/notes.js
 components/windows/control.py
+components/windows/local_folders.py
+components/windows/folders.example.json
 components/windows/启动CVAT.cmd
 components/windows/关闭CVAT.cmd
 components/windows/检查CVAT状态.cmd
@@ -30,6 +32,7 @@ scripts/review.py
 docs/usage.md
 docs/maintenance.md
 tests/test_export.py
+tests/test_folders.py
 tests/test_review.py""".splitlines())
 DIRS = {parent.as_posix() for name in ALLOWED for parent in Path(name).parents if parent != Path(".")}
 LIMIT = 96 * 1024

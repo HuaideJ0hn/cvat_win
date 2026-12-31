@@ -37,8 +37,11 @@ python -I -B -X utf8 scripts/review.py
 ```powershell
 python -I -B -X utf8 tests/test_review.py
 python -I -B -X utf8 tests/test_export.py
+python -I -B -X utf8 tests/test_folders.py
 ```
 
 第二项需要 NumPy 和 Pillow，可将 `python` 换成上游 Windows 运行环境自带的解释器。测试使用临时生成的同标签重叠方块和单像素宽线条，无需真实图片或服务。隐私测试用占位内容和模拟的 Git 历史。可另用 `node --check components/web/notes.js` 检查语法。
 
 发布前在隔离的新安装上验证启动、共享读取、画笔编辑、导出、作业页控件隐藏和正常停机。静态构建及单元测试不能覆盖整套浏览器流程。
+
+文件夹测试需要上游运行环境的 Django。仓库只保存空白配置模板。请勿同步实际的 folders.json 或 share.txt。

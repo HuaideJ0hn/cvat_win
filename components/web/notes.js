@@ -1,4 +1,4 @@
-// CVAT Windows | Local quick reference. No dependencies, requests or annotation access.
+// CVAT Windows | Local quick reference. Same-origin folder shortcuts, no annotation access.
 ((mount) => {
     'use strict';
     // Observe committed navigations only. Do not wrap CVAT's History API or its router.
@@ -37,11 +37,11 @@
     const book = '<svg aria-hidden="true" viewBox="0 0 32 32" width="28" height="28" fill="none"><rect x="6" y="4" width="21" height="25" rx="3.5" fill="#185ccc"/><rect x="6" y="3" width="21" height="24" rx="3.5" fill="#2479f3"/><path d="M10 3v24H9a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z" fill="#1255bf"/><path d="M4.5 8h4m-4 7h4m-4 7h4" stroke="#8fbfff" stroke-width="2.4" stroke-linecap="round"/><path d="M14 10h8m-8 5h8m-8 5h5" stroke="white" stroke-width="1.9" stroke-linecap="round"/></svg>';
     const pages = [
         ['新建图片任务', String.raw`
-            <li>把原图放到 <code>配置的原图目录</code>，原始 Mask 单独存放。</li>
+            <li>把原图放到 <button type="button" class="folder" data-folder="images" disabled>加载中…</button>，原始 Mask 单独存放。</li>
             <li>填写任务名并设置标签。在 <b>Select files</b> 里选 <b>Connected file share</b>，勾选原图。</li>
             <li>看到 <b>No data</b> 时，先检查上面的目录是否有图片，放入后重新打开文件列表。</li>
             <li>展开 <b>Advanced configuration</b>，确认 <b>Copy data into CVAT</b> 关闭、<b>Use cache</b> 开启。</li>
-            <li>创建后请保持 原图目录可用，不要移动、改名或替换关联的原图。</li>`],
+            <li>创建后请保持原图目录可用，不要移动、改名或替换关联的原图。</li>`],
         ['导入与修改 Mask', `
             <li>先创建图片任务。已有 PNG 需先匹配原图并转换成独立 Mask 对象，放入文件夹不会自动导入。</li>
             <li>选 <b>Upload annotations</b> → <b>CVAT 1.1</b>，上传匹配的 XML 或 ZIP，关闭 <b>Convert masks to polygons</b>。</li>
@@ -55,13 +55,13 @@
             <li>到 <b>Requests</b> 下载 ZIP。查看 <b>masks</b> 目录和 <b>manifest.jsonl</b> 对照清单。</li>
             <li>保留其他标注和属性可另存 <b>CVAT for images 1.1</b>。<b>Segmentation mask 1.1</b> 会丢失重叠信息。</li>`],
         ['文件存放位置', String.raw`
-            <li>软件与启动脚本<code class="path">安装目录</code></li>
-            <li>数据库、缓存和日志<code class="path">安装目录下的 state</code>请勿直接改动 pgdata。</li>
-            <li>挂载的原图<code class="path">local/share.txt 中指定的目录</code></li>
-            <li>原始 Mask，按类别分目录<code class="path">自选的私有 Mask 目录</code></li>
-            <li>建议另存导出结果<code class="path">单独的私有导出目录</code></li>`],
+            <li>软件与启动脚本<button type="button" class="folder path" data-folder="app" disabled>加载中…</button></li>
+            <li>数据库、缓存和日志<button type="button" class="folder path" data-folder="state" disabled>加载中…</button>请勿直接改动 pgdata。</li>
+            <li>挂载的原图<button type="button" class="folder path" data-folder="images" disabled>加载中…</button></li>
+            <li>原始 Mask，按类别分目录<button type="button" class="folder path" data-folder="masks" disabled>加载中…</button></li>
+            <li>建议另存导出结果<button type="button" class="folder path" data-folder="exports" disabled>加载中…</button></li>`],
         ['启动、关闭与备份', String.raw`
-            <li>在 <code>安装目录</code> 双击 <b>启动CVAT.cmd</b>。已启动时直接访问 <b>localhost:3000</b>。</li>
+            <li>在 <button type="button" class="folder" data-folder="app" disabled>加载中…</button> 双击 <b>启动CVAT.cmd</b>。已启动时直接访问 <b>localhost:3000</b>。</li>
             <li>初始用户名见上游发行包说明。双击 <b>查看初始密码.cmd</b> 查看初始密码，改密后文件不会同步更新。</li>
             <li>确认保存且传输完成，双击 <b>关闭CVAT.cmd</b>，输入 <kbd>Y</kbd>。只关浏览器不会停止服务。</li>
             <li>用 <b>检查CVAT状态.cmd</b> 查看状态。异常时查看 <code>state\start-error.log</code> 和 <code>state\logs\services</code>。</li>
@@ -116,7 +116,14 @@
     b{color:#263752;font-weight:600}
     code,kbd{padding:1px 4px;border-radius:4px;background:#f0f5fc;color:#1b56a7;
       font:12.5px/1.65 Consolas,monospace;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-    .path{display:table;margin:3px 0}kbd{border:1px solid #d7dfea;border-bottom-width:2px}
+    .folder{display:inline;max-width:100%;padding:1px 4px;border-radius:4px;
+      font:700 12.5px/1.65 Consolas,monospace;color:#1258c9;background:#eff5ff;
+      text-decoration:underline;text-underline-offset:2px;text-align:left;
+      white-space:normal;overflow-wrap:anywhere;vertical-align:baseline}
+    .folder:hover:not(:disabled){background:#dceaff;color:#0646aa}
+    .folder:disabled{color:#78859a;background:#f4f6f9;text-decoration:none;cursor:default}
+    .folder.path{display:block;width:fit-content;margin:3px 0}
+    #feedback{padding:7px 16px;color:#ad360d;background:#fff6ed;font-size:13px}kbd{border:1px solid #d7dfea;border-bottom-width:2px}
     @media(prefers-reduced-motion:reduce){#open{transition:none!important}}
     </style>
     <button id="open" aria-label="本机使用要点" aria-describedby="hint" aria-controls="guide"
@@ -127,6 +134,7 @@
         <button id="close" aria-label="关闭使用要点"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l10 10M5 15L15 5"/></svg></button>
       </header>
       <main>${pages.map(([title, body], i) => `<details name="topics"><summary><span>0${i+1}</span>${title}</summary><ul>${body}</ul></details>`).join('')}</main>
+      <div id="feedback" role="status" hidden></div>
     </section>`;
     const button = ui.querySelector('#open');
     const panel = ui.querySelector('#guide');
@@ -180,10 +188,65 @@
             : (above >= below ? 'auto' : size + gap + 'px');
         panel.style.bottom = side || below > above ? 'auto' : size + gap + 'px';
     }
+    const shortcuts = [...ui.querySelectorAll('[data-folder]')];
+    const feedback = ui.querySelector('#feedback');
+    const folderURL = '/local-ui/folders/';
+    const options = {mode:'same-origin', credentials:'same-origin', redirect:'error', cache:'no-store', signal};
+    const headers = {'X-CVAT-Folders':'1'};
+    let csrf = '', pending = false, sequence = 0;
+    function warn(text) {
+        feedback.hidden = !text;
+        feedback.textContent = text;
+        if (!panel.hidden) place();
+    }
+    async function loadFolders() {
+        const id = ++sequence;
+        warn('');
+        for (const link of shortcuts) link.disabled = true;
+        try {
+            const response = await fetch(folderURL, {...options, headers});
+            if (!response.ok) throw new Error();
+            const data = await response.json();
+            if (signal.aborted || id !== sequence) return;
+            csrf = data.csrf;
+            for (const link of shortcuts) {
+                const path = data.folders[link.dataset.folder];
+                link.textContent = path || '未设置';
+                link.disabled = !path;
+                link.title = path ? '在文件资源管理器中打开' : '请在本机配置此目录';
+            }
+            place();
+        } catch {
+            if (signal.aborted || id !== sequence) return;
+            for (const link of shortcuts) link.textContent = '暂不可用';
+            warn('无法读取目录，请检查登录状态后重新展开说明。');
+        }
+    }
+    for (const link of shortcuts) {
+        link.addEventListener('click', async () => {
+            if (pending || link.disabled || !csrf) return;
+            pending = true;
+            warn('');
+            try {
+                const response = await fetch(folderURL + link.dataset.folder + '/', {
+                    ...options, method:'POST', headers:{...headers,'X-CSRFToken':csrf},
+                });
+                if (signal.aborted) return;
+                if (response.status === 403) warn('请检查登录状态后重新展开说明。');
+                else if (!response.ok) warn('无法打开文件夹，请检查目录和磁盘是否可用。');
+            } catch {
+                if (!signal.aborted) warn('本机服务不可用，请稍后再试。');
+            } finally {
+                pending = false;
+            }
+        }, {signal});
+    }
     function show(visible) {
         panel.hidden = !visible;
         button.setAttribute('aria-expanded', String(visible));
         if (visible) {
+            button.focus({preventScroll:true});
+            loadFolders();
             if (location.pathname !== lastPage) {
                 lastPage = location.pathname;
                 topics[0].open = true;

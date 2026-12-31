@@ -36,6 +36,11 @@ SHARE_ROOT = Path(_share_file.read_text("utf-8-sig").strip())
 if not SHARE_ROOT.is_absolute() or not SHARE_ROOT.is_dir():
     raise RuntimeError("Check the configured image share.")
 '''
+    urls = replace(read("server/cvat_windows_urls.py"), b"urlpatterns = [", b"""from local_folders import folders
+
+urlpatterns = [
+    path("local-ui/folders/", folders),
+    path("local-ui/folders/<slug:key>/", folders),""")
     registry = read(FORMATS + "registry.py") + b'''
 # Local format. Keep the original segmentation exporter unchanged.
 from .independent_png import export_png
@@ -61,6 +66,9 @@ exporter(name="Independent Mask PNG", version="1.0", ext="ZIP")(export_png)
         "web/assets/" + name: js,
         "web/assets/" + guide: notes,
         "web/index.html": index,
+        "server/cvat_windows_urls.py": urls,
+        "server/local_folders.py": (COMPONENTS / "windows/local_folders.py").read_bytes(),
+        "local/folders.json": (COMPONENTS / "windows/folders.example.json").read_bytes(),
         "local/control.py": (COMPONENTS / "windows/control.py").read_bytes(),
     }
     for cmd in ("启动CVAT.cmd", "关闭CVAT.cmd", "检查CVAT状态.cmd", "查看初始密码.cmd"):
